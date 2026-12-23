@@ -2,35 +2,64 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>가짜 AI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<meta name="description" content="100% 자연지능으로 답하는 AI, 뇌피셜">
+<title>뇌피셜 AI</title>
 <style>
+:root{--bg:#f7f9f8;--ink:#17231f;--sub:#5d6d66;--line:#dbe3df;--soft:#e8eeeb;--card:#fff;--ac:#0b7a5b;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#101614;--ink:#e6eeea;--sub:#93a39c;--line:#27322e;--soft:#1e2825;--card:#18201d;--ac:#4fd1a5;--on:#0b1a14}}
 *{box-sizing:border-box}
-body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#17191c;color:#eceef0;font:16px/1.55 system-ui,sans-serif}
-header{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #2c3035}
-header b{flex:1}
-button{font:inherit;color:inherit;background:#2a2e33;border:0;border-radius:10px;padding:9px 14px;cursor:pointer}
-button.on,.go{background:#d8f34e;color:#17191c;font-weight:600}
-#note{font-size:13px;color:#a5acb3;text-align:center;padding:7px 12px;background:#1e2125}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px}
+header b{font-size:17px}header small{color:var(--sub);font-weight:400;font-size:13px;margin-left:4px}
+#cr{margin-left:auto;font-size:13px;color:var(--sub);white-space:nowrap}
+.seg{display:flex;background:var(--soft);border-radius:10px;padding:3px}
+.seg button{font-size:13px;padding:6px 10px;border-radius:8px;color:var(--sub);white-space:nowrap}
+.seg .on{background:var(--card);color:var(--ink);font-weight:600}
 main{flex:1;overflow-y:auto;padding:16px;width:100%;max-width:720px;margin:auto}
-.m{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 16px}
-.u{background:#2a2e33;border-radius:16px;padding:9px 14px;width:fit-content;max-width:85%;margin-left:auto}
-.wait{color:#a5acb3;animation:p 1.2s infinite alternate}@keyframes p{to{opacity:.35}}
-.rep{font-size:12px;padding:3px 8px;margin:-10px 0 16px;color:#a5acb3;display:block}
-form{display:flex;gap:8px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));width:100%;max-width:720px;margin:auto}
-textarea{flex:1;min-width:0;font:inherit;color:inherit;background:#23272b;border:1px solid #363b41;border-radius:12px;padding:10px;resize:none}
-#left{font-size:34px;font-weight:700;color:#d8f34e}
+#hello{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:28px;line-height:1.35;margin:0 0 20px}
+.sug{display:block;width:100%;text-align:left;padding:13px 2px;border-top:1px solid var(--line);color:var(--sub)}
+.sug:last-child{border-bottom:1px solid var(--line)}
+.m{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 22px}
+.u{background:var(--soft);border-radius:18px;padding:9px 15px;width:fit-content;max-width:85%;margin-left:auto}
+.a{position:relative;padding-left:36px;min-height:26px}
+.a:before,.logo{content:"";width:24px;height:24px;border-radius:50% 50% 50% 6px;background:var(--ac)}
+.a:before{position:absolute;left:0;top:1px}
+.wait{color:var(--sub)}.wait:before{animation:p .9s infinite alternate}@keyframes p{to{transform:scale(.7)}}
+.typing:after{content:"";display:inline-block;width:8px;height:1em;background:var(--ac);vertical-align:-2px;margin-left:2px}
+.rep{font-size:12px;padding:4px 0;margin:-18px 0 22px 36px;color:var(--sub);display:block}
+form{display:flex;align-items:flex-end;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:6px 6px 6px 16px;width:calc(100% - 24px);max-width:720px;margin:0 auto 10px}
+form:focus-within{border-color:var(--ac)}
+textarea{flex:1;min-width:0;font:inherit;color:inherit;background:none;border:0;outline:0;padding:6px 0;resize:none;height:38px}
+textarea:focus-visible{outline:0}
+textarea::placeholder{color:var(--sub)}
+.go{width:38px;height:38px;border-radius:50%;background:var(--ac);color:var(--on);display:grid;place-items:center;flex:none}
+#foot{font-size:12px;color:var(--sub);text-align:center;margin:0;padding:0 12px calc(10px + env(safe-area-inset-bottom))}
+#left{font-size:40px;font-weight:700;color:var(--ac);font-variant-numeric:tabular-nums}
+#skip{border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+dialog{border:0;border-radius:20px;background:var(--card);color:var(--ink);padding:26px 22px 22px;width:min(360px,calc(100% - 32px))}
+dialog::backdrop{background:#000a}
+dialog h2{font-size:22px;margin:0 0 8px}dialog p{margin:0 0 20px}
+#start{width:100%;background:var(--ac);color:var(--on);font-weight:600;border-radius:12px;padding:12px}
 [hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
-<header><b>가짜 AI</b><span id="cr"></span>
-<button id="tAsk" class="on">질문하기</button><button id="tAi">AI 되기</button></header>
-<div id="note">여기 AI는 전부 사람이야. 개인정보는 쓰지 마.</div>
-<main id="chat"></main>
+<header><span class="logo"></span><b>뇌피셜<small>1.0</small></b><span id="cr"></span>
+<div class="seg"><button id="tAsk" class="on">대화</button><button id="tAi">AI 되기</button></div></header>
+<main id="chat"><div id="hello"><h1>무엇이 궁금하세요?</h1>
+<button class="sug">오늘 저녁 뭐 먹을지 정해줘</button>
+<button class="sug">고양이가 세계를 지배하면 어떻게 돼?</button>
+<button class="sug">출근하기 싫은 이유를 논리적으로 설명해줘</button></div></main>
 <main id="work" hidden><p id="st">질문을 기다리는 중...</p>
 <div id="job" hidden><div id="left"></div><p class="m u" id="jq"></p><button id="skip">넘기기</button></div></main>
-<form id="f"><textarea id="t" rows="2" maxlength="500" placeholder="무엇이든 물어봐"></textarea><button class="go">보내기</button></form>
+<form id="f"><textarea id="t" rows="1" maxlength="500" placeholder="뇌피셜에게 물어보기" aria-label="메시지"></textarea><button class="go" aria-label="보내기"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15V3M4 8l5-5 5 5"/></svg></button></form>
+<p id="foot">뇌피셜은 실수를 할 수 있습니다. 개인정보는 입력하지 마세요.</p>
+<dialog id="intro"><h2>100% 자연지능 탑재</h2><p>이 AI의 답변은 사실 어딘가에 있는 다른 사람이 직접 씁니다. 이름, 연락처 같은 개인정보는 쓰지 마세요.</p><button id="start">AI랑 대화하기</button></dialog>
 <script src="https://cdn.jsdelivr.net/npm/socket.io-client@4.7.5/dist/socket.io.min.js"></script>
 <script>
 const $=i=>document.getElementById(i);
@@ -39,12 +68,12 @@ let uid;try{uid=localStorage.uid||(localStorage.uid=newId())}catch{uid=newId()}
 const s=io({auth:{uid}}),waits={};
 let ai=false,job=null,end=0;
 
-function add(cls,text){const e=document.createElement("div");e.className="m "+cls;e.textContent=text;$("chat").append(e);$("chat").scrollTop=1e9;return e}
+function add(cls,text){$("hello").hidden=true;const e=document.createElement("div");e.className="m "+(cls=="u"?"u":"a "+cls);e.textContent=text;$("chat").append(e);$("chat").scrollTop=1e9;return e}
 function mode(on){
   ai=on;$("chat").hidden=on;$("work").hidden=!on;
   $("tAi").classList.toggle("on",on);$("tAsk").classList.toggle("on",!on);form();
 }
-function form(){$("f").hidden=ai&&!job;$("t").placeholder=ai?"AI인 척 답해줘":"무엇이든 물어봐"}
+function form(){$("f").hidden=ai&&!job;$("t").placeholder=ai?"AI인 척 답해줘":"뇌피셜에게 물어보기";$("foot").hidden=ai}
 function setReady(on){s.emit("ready",on,r=>{if(on&&!r.ok)$("st").textContent=r.msg||"다시 시도해줘"})}
 
 $("tAsk").onclick=()=>{if(job)return alert("답변하거나 넘긴 다음 나갈 수 있어");mode(false);setReady(false)};
@@ -53,19 +82,19 @@ $("skip").onclick=()=>s.emit("skip");
 $("t").onkeydown=e=>{if(e.key=="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$("f").requestSubmit()}};
 $("f").onsubmit=e=>{
   e.preventDefault();const text=$("t").value.trim();if(!text||!s.connected)return;
-  if(ai){s.emit("answer",{id:job,text},r=>{if(r.ok)$("t").value=""});return}
+  if(ai){s.emit("answer",{id:job,text},r=>{if(r.ok){$("t").value="";fit()}});return}
   s.emit("ask",text,r=>{
     if(!r.ok)return add("",r.msg);
-    $("t").value="";add("u",text);waits[r.id]=add("wait","생각하는 중...");
+    $("t").value="";fit();add("u",text);waits[r.id]=think(add("wait",""));
   });
 };
 s.on("connect",()=>{if(ai)setReady(true)});
 s.on("stats",d=>$("cr").textContent="질문권 "+d.credits);
 s.on("reply",d=>{ // AI처럼 한 글자씩 출력
-  const e=waits[d.id]||add("","");delete waits[d.id];e.className="m";e.textContent="";
+  const e=waits[d.id]||add("","");delete waits[d.id];clearInterval(e.timer);e.className="m a typing";e.textContent="";
   const c=[...d.text];let i=0;
   const h=setInterval(()=>{e.textContent+=c[i++];$("chat").scrollTop=1e9;
-    if(i>=c.length){clearInterval(h);const b=document.createElement("button");b.className="rep";b.textContent="신고";
+    if(i>=c.length){clearInterval(h);e.classList.remove("typing");const b=document.createElement("button");b.className="rep";b.textContent="신고";
       b.onclick=()=>{s.emit("report",d.id);b.textContent="신고됨";b.disabled=true};e.after(b)}},25);
 });
 s.on("job",d=>{job=d.id;end=Date.now()+d.left*1000;$("jq").textContent=d.text;$("left").textContent=d.left;
@@ -73,6 +102,17 @@ s.on("job",d=>{job=d.id;end=Date.now()+d.left*1000;$("jq").textContent=d.text;$(
 s.on("job_end",d=>{job=null;$("job").hidden=true;$("t").value="";$("st").textContent=d.msg;form();
   if(ai)setTimeout(()=>{if(!job&&ai){$("st").textContent="질문을 기다리는 중...";setReady(true)}},1500)});
 setInterval(()=>{if(job)$("left").textContent=Math.max(0,Math.ceil((end-Date.now())/1000))},250);
+
+const THINK=["생각하는 중...","뉴런 예열 중...","기억을 더듬는 중...","머리 굴리는 중...","답변을 다듬는 중..."];
+function think(e){let i=0;e.textContent=THINK[0];e.timer=setInterval(()=>e.textContent=THINK[++i%THINK.length],3500);return e}
+function fit(){const t=$("t");t.style.height="auto";t.style.height=Math.min(t.scrollHeight,140)+"px"}
+$("t").oninput=fit;
+document.querySelectorAll(".sug").forEach(b=>b.onclick=()=>{$("t").value=b.textContent;fit();$("t").focus()});
+// 첫 입장 안내: 사람이 답한다는 걸 알고 시작하게 함
+let seen;try{seen=localStorage.seen}catch{}
+if(!seen)$("intro").showModal();
+$("intro").oncancel=e=>e.preventDefault();
+$("start").onclick=()=>{try{localStorage.seen=1}catch{}$("intro").close()};
 </script>
 </body>
 </html>
